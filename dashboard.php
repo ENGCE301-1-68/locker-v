@@ -54,46 +54,7 @@ $locker = $conn->query(
     </form>
   </div>
 
-  <!-- LOCKER CARD -->
-  <div class="card big-card">
-    <h2>🧳 Locker ของคุณ</h2>
-
-    <?php if($locker): ?>
-      <div class="locker-info">
-        <p>หมายเลข Locker</p>
-        <div class="locker-number"><?= $locker['locker_id'] ?></div>
-
-        <p>สถานะ</p>
-        <div class="locker-status <?= $locker['status']?'on':'off' ?>">
-          <?= $locker['status'] ? 'มีของอยู่' : 'ว่าง' ?>
-        </div>
-      </div>
-
-      <?php if($locker['status']): ?>
-        <form method="post" action="manual_open.php">
-          <input type="hidden" name="locker_id"
-                 value="<?= $locker['locker_id'] ?>">
-          <button class="btn-danger big-btn"
-            onclick="return confirm('ยืนยันการเปิดล็อกเกอร์?')">
-            🔓 เปิดล็อกเกอร์ (Manual)
-          </button>
-        </form>
-      <?php else: ?>
-        <form method="post" action="manual_close.php">
-          <input type="hidden" name="locker_id"
-                 value="<?= $locker['locker_id'] ?>">
-          <button class="btn-success big-btn"
-            onclick="return confirm('ยืนยันการปิดล็อกเกอร์?')">
-            🔒 ปิดล็อกเกอร์ (Manual)
-          </button>
-        </form>
-      <?php endif; ?>
-    <?php else: ?>
-      <p class="no-locker">❌ ยังไม่มี Locker</p>
-    <?php endif; ?>
   </div>
-
-</div>
 
 <!-- LOCKERS -->
 <div class="card">
@@ -105,7 +66,7 @@ $locker = $conn->query(
     while($l = $lockers->fetch_assoc()):
         $isMine = ($l['user_id'] == $user['user_id']);
     ?>
-        <div class="locker-box <?= $l['status'] ? 'busy':'free' ?>">
+        <div class="locker-box <?= $l['status'] ? 'busy':'free' ?> <?= $isMine ? 'mine' : '' ?>">
             <div class="locker-id">ตู้ <?= $l['locker_id'] ?></div>
 
             <div class="locker-status">
