@@ -1,0 +1,38 @@
+<?php include "config/db.php"; ?>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Safe Locker Login</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="login-page">
+
+<div class="login-card">
+    <div class="login-header">
+        🔐
+        <h2>SAFE LOCKER</h2>
+        <p>ระบบจัดการตู้ฝากของอัจฉริยะ</p>
+    </div>
+
+    <form method="post" action="auth/check_login.php">
+        <div class="input-group">
+            <input type="text" name="phone" required>
+            <label>เบอร์โทรศัพท์</label>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="passcode" required>
+            <label>Passcode</label>
+        </div>
+
+        <button type="submit" class="btn-login">เข้าสู่ระบบ</button>
+    </form>
+
+    <div class="login-footer">
+        © 2025 Safe Locker System
+    </div>
+</div>
+
+</body>
+</html>
